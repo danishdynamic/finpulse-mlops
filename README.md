@@ -1,0 +1,3 @@
+# Financial News Sentiment Analysis & MLOps Pipeline
+
+FinPulse is an end to end MLOps project for financial news sentiment analysis. It uses traditional machine learning (TF-IDF + Logistic Regression) and a pretrained FinBERT model from Hugging Face to classify financial news headlines as positive, negative, or neutral. The project explores model evaluation, experiment tracking with MLflow, model versioning, FastAPI based inference, Docker containerization, and monitoring of predictions on incoming Yahoo Finance news. Built to demonstrate the complete machine learning lifecycle, from data ingestion and experimentation to deployment and monitoring.
