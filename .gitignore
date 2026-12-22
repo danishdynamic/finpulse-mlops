@@ -1,0 +1,97 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==============================
+# Virtual Environments
+# ==============================
+.venv/
+venv/
+env/
+
+# ==============================
+# Environment Variables
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Data
+# ==============================
+data/*
+!data/raw/
+!data/processed/
+!data/predictions/
+data/raw/*
+data/processed/*
+data/predictions/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/predictions/.gitkeep
+
+# ==============================
+# Model Artifacts
+# ==============================
+models/*
+!models/.gitkeep
+*.joblib
+*.pkl
+*.pth
+*.pt
+*.safetensors
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# MLflow
+# ==============================
+mlruns/
+mlartifacts/
+
+# ==============================
+# Testing
+# ==============================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# IDE
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+
+# ==============================
+# SQLite
+# ==============================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==============================
+# Build Artifacts
+# ==============================
+build/
+dist/
+*.egg-info/
+
+# ==============================
+# OS
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,56 @@
+
+# ==============================
+# Data Science and Visualization
+# ==============================
+numpy
+pandas
+matplotlib
+seaborn
+
+# ==============================
+# Machine Learning
+# ==============================
+scikit-learn
+joblib
+
+# ==============================
+# Hugging Face and FinBERT
+# ==============================
+transformers
+datasets
+torch
+accelerate
+
+# ==============================
+# Financial News Data
+# ==============================
+yfinance
+
+# ==============================
+# Jupyter Environment
+# ==============================
+jupyter
+ipykernel
+
+# ==============================
+# MLOps and Experiment Tracking
+# ==============================
+mlflow
+
+# ==============================
+# API Development
+# ==============================
+fastapi
+uvicorn[standard]
+
+# ==============================
+# Dashboard
+# ==============================
+streamlit
+
+# ==============================
+# Testing and Configuration
+# ==============================
+pytest
+python-dotenv
+pyyaml
