@@ -42,6 +42,7 @@ mlflow
 # ==============================
 fastapi
 uvicorn[standard]
+httpx
 
 # ==============================
 # Dashboard
@@ -54,3 +55,4 @@ streamlit
 pytest
 python-dotenv
 pyyaml
+
