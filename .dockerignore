@@ -1,0 +1,42 @@
+
+# Git
+.git
+.github
+
+# Virtual environments
+.venv
+venv
+env
+__pycache__
+*.pyc
+
+# Environment secrets
+.env
+.env.*
+
+# Keep the example file out of the image too
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints
+
+# Local databases and generated data
+data/predictions/*.db
+data/predictions/*.sqlite
+data/predictions/*.sqlite3
+
+# MLflow artifacts are mounted as a persistent volume
+mlartifacts/
+
+# Test and cache files
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# IDE files
+.vscode
+.idea
+
+# Operating system files
+.DS_Store
+Thumbs.db
