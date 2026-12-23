@@ -1,0 +1,157 @@
+services:
+
+  # ==========================================================
+  # 1. MLFLOW TRACKING SERVER
+  # ==========================================================
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: finpulse-mlflow
+
+    command:
+      - mlflow
+      - server
+      - --backend-store-uri
+      - sqlite:////app/data/mlflow.db
+      - --default-artifact-root
+      - /app/mlartifacts
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --allowed-hosts
+      - "mlflow:5000,finpulse-mlflow:5000,localhost:*,127.0.0.1:*"
+
+    ports:
+      - "5000:5000"
+
+    volumes:
+      - ./data:/app/data
+      - ./mlartifacts:/app/mlartifacts
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+
+  # ==========================================================
+  # 2. FASTAPI BACKEND
+  # ==========================================================
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: finpulse-api
+
+    command:
+      - uvicorn
+      - api.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      FINPULSE_API_URL: http://api:8000
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+
+    volumes:
+      - ./data:/app/data
+
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+
+  # ==========================================================
+  # 3. STREAMLIT FRONTEND
+  # ==========================================================
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: finpulse-dashboard
+
+    command:
+      - streamlit
+      - run
+      - dashboard/app.py
+      - --server.address
+      - 0.0.0.0
+      - --server.port
+      - "8501"
+      - --server.headless
+      - "true"
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      FINPULSE_API_URL: http://api:8000
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+
+  # ==========================================================
+  # 4. NEWS INGESTION AND RETRY SCHEDULER
+  # ==========================================================
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: finpulse-scheduler
+
+    command:
+      - python
+      - run_scheduler.py
+
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+
+    volumes:
+      - ./data:/app/data
+      - ./mlartifacts:/app/mlartifacts
+
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+    restart: unless-stopped
