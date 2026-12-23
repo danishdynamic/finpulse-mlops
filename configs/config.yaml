@@ -1,0 +1,30 @@
+project:
+  name: FinPulse
+  environment: development
+
+news:
+  provider: yfinance
+  tickers:
+    - AAPL
+    - MSFT
+    - NVDA
+    - TSLA
+  fetch_interval_seconds: 900
+  max_news_per_ticker: 20
+
+model:
+  name: ProsusAI/finbert
+  path: models/finbert
+  max_length: 512
+
+storage:
+  database_path: data/predictions/finpulse.db
+  raw_data_path: data/raw
+  processed_data_path: data/processed
+
+logging:
+  level: INFO
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: finpulse-pipeline
