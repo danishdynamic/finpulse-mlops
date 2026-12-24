@@ -111,6 +111,8 @@ To run the pipeline once instead, use `python run_pipeline.py`.
 pytest -v
 ```
 
+![Pytest](docs/images/pytests.png)
+
 GitHub Actions runs the tests on pushes and pull requests to `main` or `master`.
 
 ## Project Structure

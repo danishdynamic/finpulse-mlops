@@ -69,6 +69,7 @@ def sample_news(test_db):
 
 # NEWS LIST TESTS
 
+
 def test_get_news(sample_news):
     response = client.get("/news")
 
@@ -97,18 +98,14 @@ def test_filter_news_by_sentiment(sample_news):
 
 
 def test_filter_news_by_ticker_and_sentiment(sample_news):
-    response = client.get(
-        "/news?ticker=NVDA&sentiment=negative"
-    )
+    response = client.get("/news?ticker=NVDA&sentiment=negative")
 
     assert response.status_code == 200
     assert response.json()["total_articles"] == 1
 
 
 def test_filter_news_by_date(sample_news):
-    response = client.get(
-        "/news?published_from=2026-12-19&published_to=2026-12-20"
-    )
+    response = client.get("/news?published_from=2026-12-19&published_to=2026-12-20")
 
     assert response.status_code == 200
     assert response.json()["total_articles"] == 2
@@ -146,14 +143,13 @@ def test_negative_offset():
 
 
 def test_invalid_date_range():
-    response = client.get(
-        "/news?published_from=2026-12-21&published_to=2026-12-19"
-    )
+    response = client.get("/news?published_from=2026-12-21&published_to=2026-12-19")
 
     assert response.status_code == 400
 
 
 # ARTICLE DETAIL TESTS
+
 
 def test_get_article_by_id(sample_news):
     response = client.get("/news/test-article-1")
@@ -169,13 +165,14 @@ def test_get_article_by_id(sample_news):
     assert article["queried_tickers"] == ["AAPL"]
 
 
-def test_article_not_found():
+def test_article_not_found(sample_news):
     response = client.get("/news/nonexistent-article")
 
     assert response.status_code == 404
 
 
 # SUMMARY TESTS
+
 
 def test_news_summary(sample_news):
     response = client.get("/news/summary")
