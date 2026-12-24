@@ -26,8 +26,19 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Load the model once when the application starts
-predictor = FinBERTPredictor()
+
+# Load FinBERT only when a prediction is requested.
+# This allows the API module to be imported without model files.
+_predictor = None
+
+
+def get_predictor():
+    global _predictor
+
+    if _predictor is None:
+        _predictor = FinBERTPredictor()
+
+    return _predictor
 
 initialize_database()
 
@@ -53,7 +64,7 @@ def home():
 # Sentiment prediction endpoint to save each prediction to the database
 @app.post("/predict")
 def predict_sentiment(request: PredictionRequest):
-    result = predictor.predict(request.headline)
+    result = get_predictor().predict(request.headline)
 
     prediction_id = save_prediction(
         headline=request.headline,
